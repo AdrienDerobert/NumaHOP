@@ -269,4 +269,5 @@
 
     <!-- MT52421: Add a new permission for admin tools -->
     <include file="./changelog/db-changelog-MT52421-add-admin-tools-authorization.xml" relativeToChangelogFile="false" />
+
 </databaseChangeLog>
