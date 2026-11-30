@@ -19,15 +19,13 @@ jobs:
           version: '5.0.3'
           edition: 'community'
 
-      - name: start-db
-        uses: getong/mariadb-action@v1.11
+      - name: action-setup-mariadb
+        uses: rusher/action-setup-mariadb@v1.6
         with:
-          character set server: 'utf8' # Optional, default value is 'utf8mb4'. The '--character-set-server' option for mysqld
-          collation server: 'utf8_general_ci' # Optional, default value is 'utf8mb4_general_ci'. The '--collation-server' option for mysqld
-          mariadb version: 'latest' # Optional, default value is "latest". The version of the MariaDB
-          mysql database: 'nh' # Optional, default value is "test". The specified database which will be create
-          mysql user: 'nh' # Required if "mysql root password" is empty, default is empty. The superuser for the specified database. Can use secrets, too
-          mysql password: nh # Required if "mysql user" exists. The password for the "mysql user"
+          local: true
+          database: numahop
+          user: numahop
+          password: numahop
 
       - name: apply changelog
         run: |
