@@ -45,8 +45,8 @@ jobs:
             --xml \
             --no-data \
             --databases numahop \
-            -u numahop \
-            -p numahop \
+            -unumahop \
+            -pnumahop \
             > docs/schema.xml
       - name: Commit schema changes
         run: |
