@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   update-schema:
-    if: github.event.review.state == 'approved'
+    if: ${{ (github.event.review.state == 'approved') || (contains(github.event.pull_request.labels.*.name, 'test')) }}
     runs-on: ubuntu-latest
     steps:
 
