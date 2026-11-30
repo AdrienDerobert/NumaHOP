@@ -35,18 +35,18 @@ jobs:
             --search-path="src/main/resources/config/liquibase/" \
             update \
             --changelog-file="master.xml" \
-            --url="jdbc:mariadb://localhost:3306/nh" \
-            --username="nh" \
-            --password="nh"
+            --url="jdbc:mariadb://localhost:3306/numahop" \
+            --username="numahop" \
+            --password="numahop"
 
       - name: dump schema
         run: |
           mariadb-dump \
             --xml \
             --no-data \
-            -databases nh \
-            -u nh \
-            -p nh \
+            -databases numahop \
+            -u numahop \
+            -p numahop \
             > docs/schema.xml
       - name: Commit schema changes
         run: |
