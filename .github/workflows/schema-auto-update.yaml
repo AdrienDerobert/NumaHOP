@@ -31,7 +31,7 @@ jobs:
 
       - name: apply changelog
         run: |
-          lpm add mariadb
+          liquibase lpm add mariadb
           liquibase \
             --update \
             --search-path="src/main/resources/config/liquibase/changelog" \
