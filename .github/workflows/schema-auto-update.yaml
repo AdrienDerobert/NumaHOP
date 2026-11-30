@@ -1,0 +1,59 @@
+name: auto-update-schema
+
+on:
+  pull_request:
+    paths:
+      - 'src/main/resources/config/liquibase/master.xml'
+      - 'src/main/resources/config/liquibase/changelog/*.xml'
+
+permissions:
+  contents: write
+
+jobs:
+  update-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: action/checkout@v7
+      - uses: liquibase/setup-liquibase@v3
+        with:
+          version: '5.0.3'
+          edition: 'community'
+
+      - name: start-db
+        uses: getong/mariadb-action@v1.11
+        with:
+          character set server: 'utf8' # Optional, default value is 'utf8mb4'. The '--character-set-server' option for mysqld
+          collation server: 'utf8_general_ci' # Optional, default value is 'utf8mb4_general_ci'. The '--collation-server' option for mysqld
+          mariadb version: 'latest' # Optional, default value is "latest". The version of the MariaDB
+          mysql database: 'nh' # Optional, default value is "test". The specified database which will be create
+          mysql user: 'nh' # Required if "mysql root password" is empty, default is empty. The superuser for the specified database. Can use secrets, too
+          mysql password: nh # Required if "mysql user" exists. The password for the "mysql user"
+
+      - name: apply changelog
+        run: |
+          lpm add mariadb
+          liquibase \
+            --update \
+            --search-path="src/main/resources/config/liquibase/changelog" \
+            --changelog-file="master.xml" \
+            --url="jdbc:mariadb://localhost:3306/nh" \
+            --username="nh" \
+            --password="nh"
+
+      - name: dump schema
+        run: |
+          mariadb-dump \
+            --xml \
+            --no-data \
+            -databases nh \
+            -u nh \
+            -p nh \
+            > docs/schema.xml
+      - name: Commit schema changes
+        run: |
+          git config user.name "SchemaBot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/schema.xml
+          git commit -m "update(docs): database schema"
+          git push
+
