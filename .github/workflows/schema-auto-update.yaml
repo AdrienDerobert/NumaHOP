@@ -33,7 +33,7 @@ jobs:
         run: |
           liquibase lpm add mariadb
           liquibase \
-            --update \
+            update \
             --search-path="src/main/resources/config/liquibase/changelog" \
             --changelog-file="master.xml" \
             --url="jdbc:mariadb://localhost:3306/nh" \
