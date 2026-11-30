@@ -1,7 +1,8 @@
 name: auto-update-schema
 
 on:
-  pull_request:
+  pull_request_review:
+    types: [submitted]
     paths:
       - 'src/main/resources/config/liquibase/master.xml'
       - 'src/main/resources/config/liquibase/changelog/*.xml'
@@ -11,9 +12,12 @@ permissions:
 
 jobs:
   update-schema:
+    if: github.event.review.state == 'approved'
     runs-on: ubuntu-latest
     steps:
+
       - uses: actions/checkout@v7
+
       - uses: liquibase/setup-liquibase@v3
         with:
           version: '5.0.3'
@@ -48,6 +52,7 @@ jobs:
             -unumahop \
             -pnumahop \
             > docs/schema.xml
+
       - name: Commit schema changes
         run: |
           git config user.name "SchemaBot"
