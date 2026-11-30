@@ -13,7 +13,7 @@ jobs:
   update-schema:
     runs-on: ubuntu-latest
     steps:
-      - uses: action/checkout@v7
+      - uses: actions/checkout@v7
       - uses: liquibase/setup-liquibase@v3
         with:
           version: '5.0.3'
