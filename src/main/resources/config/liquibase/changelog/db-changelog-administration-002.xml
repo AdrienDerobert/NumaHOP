@@ -20,7 +20,7 @@
 
         <addPrimaryKey tableName="conf_transliteration" columnNames="type,code" />
 
-        <loadData encoding="UTF-8" separator="," file="config/liquibase/numahop/administration/conf_transliteration.csv" tableName="conf_transliteration" />
+        <loadData encoding="UTF-8" separator="," file="numahop/administration/conf_transliteration.csv" tableName="conf_transliteration" />
 
     </changeSet>
 </databaseChangeLog>

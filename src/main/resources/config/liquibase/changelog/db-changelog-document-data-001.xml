@@ -7,6 +7,6 @@
 
     <!-- Chargement des données du module Document -->
     <changeSet id="pgcn-load-data-document" author="progilone">
-        <loadData encoding="UTF-8" separator=";" file="config/liquibase/numahop/document/propertyType.csv" tableName="doc_property_type" />
+        <loadData encoding="UTF-8" separator=";" file="numahop/document/propertyType.csv" tableName="doc_property_type" />
     </changeSet>
 </databaseChangeLog>

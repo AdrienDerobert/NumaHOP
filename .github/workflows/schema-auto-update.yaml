@@ -1,0 +1,64 @@
+name: auto-update-schema
+
+on:
+  pull_request_review:
+    types: [submitted]
+    paths:
+      - 'src/main/resources/config/liquibase/master.xml'
+      - 'src/main/resources/config/liquibase/changelog/*.xml'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-schema:
+    if: ${{ (github.event.review.state == 'approved') || (contains(github.event.pull_request.labels.*.name, 'test')) }}
+    runs-on: ubuntu-latest
+    steps:
+
+      - uses: actions/checkout@v7
+
+      - uses: liquibase/setup-liquibase@v3
+        with:
+          version: '5.0.3'
+          edition: 'community'
+
+      - name: action-setup-mariadb
+        uses: rusher/action-setup-mariadb@v1.6
+        with:
+          local: true
+          database: numahop
+          user: numahop
+          password: numahop
+
+      - name: apply changelog
+        run: |
+          liquibase lpm add mariadb
+          ls
+          liquibase \
+            --search-path="src/main/resources/config/liquibase/" \
+            update \
+            --changelog-file="master.xml" \
+            --url="jdbc:mariadb://localhost:3306/numahop" \
+            --username="numahop" \
+            --password="numahop"
+
+      - name: dump schema
+        run: |
+          mariadb-dump \
+            --xml \
+            --no-data \
+            --databases numahop \
+            -unumahop \
+            -pnumahop \
+            > docs/schema.xml
+
+      - name: Commit schema changes
+        run: |
+          git config user.name "SchemaBot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/schema.xml
+          git commit -m "update(docs): database schema"
+          git push
+

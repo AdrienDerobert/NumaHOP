@@ -7,6 +7,6 @@
 
     <!-- Chargement des données du module Document - Proprietes personnalisees OMEKA  -->
     <changeSet id="pgcn-load-data-document-5" author="progilone">
-        <loadData encoding="UTF-8" separator=";" file="config/liquibase/numahop/document/propertyType5.csv" tableName="doc_property_type" />
+        <loadData encoding="UTF-8" separator=";" file="numahop/document/propertyType5.csv" tableName="doc_property_type" />
     </changeSet>
 </databaseChangeLog>

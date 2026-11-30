@@ -7,7 +7,7 @@
 
     <!-- Changeset du module Import/Export -->
     <changeSet id="pgcn-create-exchange-002" author="progilone">
-    
+
     <validCheckSum>7:eed4819a7f95e03b5b07f9d5f6765afc</validCheckSum>
     <validCheckSum>7:7b025e210c01525032cf28f78e6da918</validCheckSum>
 
@@ -153,7 +153,7 @@
         </createIndex>
 
         <!-- Droits supplémentaires -->
-        <loadData encoding="UTF-8" separator=";" file="config/liquibase/numahop/user/authorization-002.csv" tableName="user_authorization" />
+        <loadData encoding="UTF-8" separator=";" file="numahop/user/authorization-002.csv" tableName="user_authorization" />
 
 
     </changeSet>

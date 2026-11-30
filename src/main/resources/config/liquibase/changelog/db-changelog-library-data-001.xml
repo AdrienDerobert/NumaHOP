@@ -7,10 +7,10 @@
 
     <!-- Chargement des données du module Library -->
     <changeSet id="pgcn-load-data-library" author="progilone">
-        
+
         <validCheckSum>7:dea69bf06c524c3ae5cd2e59eff7bb42</validCheckSum>
-        
-        <loadData encoding="UTF-8" separator=";" file="config/liquibase/numahop/library/library.csv" tableName="lib_library">
+
+        <loadData encoding="UTF-8" separator=";" file="numahop/library/library.csv" tableName="lib_library">
             <!-- specify that values in my_boolean_column should be interpreted as Boolean values -->
             <column name="active" type="BOOLEAN" />
         </loadData>
