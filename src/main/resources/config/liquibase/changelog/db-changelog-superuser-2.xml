@@ -12,12 +12,12 @@
             <column name="superuser" type="boolean" />
         </addColumn>
 
-        <loadData encoding="UTF-8" separator=";" file="config/liquibase/numahop/library/superlib.csv" tableName="lib_library">
+        <loadData encoding="UTF-8" separator=";" file="numahop/library/superlib.csv" tableName="lib_library">
             <column name="active" type="BOOLEAN" />
             <column name="superuser" type="BOOLEAN" />
         </loadData>
 
-        <loadData encoding="UTF-8" separator=";" file="config/liquibase/numahop/user/superauth.csv" tableName="user_role_authorization">
+        <loadData encoding="UTF-8" separator=";" file="numahop/user/superauth.csv" tableName="user_role_authorization">
         </loadData>
 
         <update tableName="user_user">

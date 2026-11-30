@@ -7,7 +7,7 @@
 
     <!-- Chargement des données du module Usager -->
     <changeSet id="pgcn-superuser" author="progilone">
-    
+
         <validCheckSum>7:c0ffbaecc999bb5c69d0ad493b0caa80</validCheckSum>
 
         <addColumn tableName="user_user">
@@ -20,10 +20,10 @@
         </addColumn>
 
 
-        <loadData encoding="UTF-8" separator=";" file="config/liquibase/numahop/user/superrole.csv" tableName="user_role">
+        <loadData encoding="UTF-8" separator=";" file="numahop/user/superrole.csv" tableName="user_role">
             <column name="superuser" type="BOOLEAN" />
         </loadData>
-        <loadData encoding="UTF-8" separator=";" file="config/liquibase/numahop/user/superuser.csv" tableName="user_user">
+        <loadData encoding="UTF-8" separator=";" file="numahop/user/superuser.csv" tableName="user_user">
             <column name="superuser" type="BOOLEAN" />
             <column name="active" type="BOOLEAN" />
         </loadData>

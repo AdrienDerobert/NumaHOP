@@ -7,6 +7,6 @@
 
     <!-- Chargement des données du module Usager -->
     <changeSet id="numahop-MT52421" author="biblibre">
-        <loadData encoding="UTF-8" separator=";" file="config/liquibase/numahop/user/authorization-003.csv" tableName="user_authorization" />
+        <loadData encoding="UTF-8" separator=";" file="numahop/user/authorization-003.csv" tableName="user_authorization" />
     </changeSet>
 </databaseChangeLog>

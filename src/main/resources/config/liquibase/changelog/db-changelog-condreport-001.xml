@@ -346,11 +346,11 @@
         </createIndex>
 
         <!-- Données -->
-        <loadData file="config/liquibase/numahop/document/doc_condreport_binding_property.csv" tableName="doc_condreport_binding_property">
+        <loadData file="numahop/document/doc_condreport_binding_property.csv" tableName="doc_condreport_binding_property">
             <column name="allow_comment" type="BOOLEAN" />
         </loadData>
-        <loadData file="config/liquibase/numahop/document/doc_condreport_binding_value.csv" tableName="doc_condreport_binding_value" />
-        <loadData file="config/liquibase/numahop/document/doc_condreport_desc_value.csv" tableName="doc_condreport_desc_value" />
-        <loadData file="config/liquibase/numahop/user/authorization-condreport.csv" tableName="user_authorization" />
+        <loadData file="numahop/document/doc_condreport_binding_value.csv" tableName="doc_condreport_binding_value" />
+        <loadData file="numahop/document/doc_condreport_desc_value.csv" tableName="doc_condreport_desc_value" />
+        <loadData file="numahop/user/authorization-condreport.csv" tableName="user_authorization" />
     </changeSet>
 </databaseChangeLog>

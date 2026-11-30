@@ -36,9 +36,9 @@
             </column>
         </createTable>
     </changeSet>
-    
+
     <!-- Chargement des données du module Common (Language) -->
     <changeSet id="pgcn-load-data-common-language-code" author="progilone">
-        <loadData encoding="UTF-8" separator=";" file="config/liquibase/numahop/document/common/languageCode.csv" tableName="com_language_code" />
+        <loadData encoding="UTF-8" separator=";" file="numahop/document/common/languageCode.csv" tableName="com_language_code" />
     </changeSet>
 </databaseChangeLog>
